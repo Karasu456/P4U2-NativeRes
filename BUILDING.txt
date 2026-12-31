@@ -1,0 +1,24 @@
+P4U2 NativeRes v1.0 - source
+
+  nativeres.c     d3d9.dll proxy: device hooks, render-resolution override,
+                  palette sprite shader swap
+  menu.cpp/.h     the in-game menu, drawn with Dear ImGui
+  menu_config.h   Dear ImGui options: file, clipboard, shell and debug parts off
+  imgui/          Dear ImGui v1.91.9, unmodified
+  sprite.hlsl     replacement sprite shaders (sharp / smooth / xBR / pixel-perfect)
+  gen_shaders.py  precompiles sprite.hlsl into sprite_shaders.h (run by build.bat)
+  d3d9.def        exports
+  check_dll.py    run by build.bat: fails the build if the DLL imports anything
+                  but KERNEL32 and USER32, contains network library names or
+                  paths from the build machine, has writable and executable memory, or lacks ASLR, DEP or CFG
+
+Requirements:
+  - Visual Studio 2022 with the "Desktop development with C++" workload
+  - Python 3 (for gen_shaders.py)
+  - d3dx9_43.dll (DirectX June 2010 runtime; installed with the game)
+
+Build:
+  build.bat  -> d3d9.dll (x64)
+
+The DLL is built with Control Flow Guard (/guard:cf). Windows only enforces it
+in programs that are built with it too.
